@@ -1,0 +1,2 @@
+area_fraction,line_fraction,line_horizontal,line_vertical,point_fraction,roi_area_um2,threshold_median,window_actual_um,detected,accepted,diameter_mean_um,diameter_sd_um,nn_mean_um,focus_mean,um_per_px,mode,method,calibration_verified,source
+0.4626118721461187,0.4692994350282486,0.4639407407407407,0.4726027397260274,0.46066666666666667,7104.238754325261,0.7332745790481567,30.0,112,86,6.373356060249446,0.42125605224978874,6.941570224551802,0.0005311017157509923,0.14705882352941177,Transverse,Otsu,False,050x_06.webp

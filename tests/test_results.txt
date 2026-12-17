@@ -1,0 +1,8 @@
+test_all_images (test_core.TestCore.test_all_images) ... ok
+test_invalid_scale (test_core.TestCore.test_invalid_scale) ... ok
+test_synthetic_disks (test_core.TestCore.test_synthetic_disks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 13.101s
+
+OK

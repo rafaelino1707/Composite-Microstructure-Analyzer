@@ -1,0 +1,48 @@
+{
+  "area_fraction": 0.4626118721461187,
+  "line_fraction": 0.4692994350282486,
+  "line_horizontal": 0.4639407407407407,
+  "line_vertical": 0.4726027397260274,
+  "point_fraction": 0.46066666666666667,
+  "roi_area_um2": 7104.238754325261,
+  "threshold_median": 0.7332745790481567,
+  "window_actual_um": 30.0,
+  "detected": 112,
+  "accepted": 86,
+  "diameter_mean_um": 6.373356060249446,
+  "diameter_sd_um": 0.42125605224978874,
+  "nn_mean_um": 6.941570224551802,
+  "focus_mean": 0.0005311017157509923,
+  "roi": [
+    1010,
+    300,
+    1460,
+    1030
+  ],
+  "um_per_px": 0.14705882352941177,
+  "mode": "Transverse",
+  "method": "Otsu",
+  "settings": {
+    "um_per_px": 0.14705882352941177,
+    "roi": [
+      1010,
+      300,
+      1460,
+      1030
+    ],
+    "mode": "Transverse",
+    "method": "Otsu",
+    "offset": 0.0,
+    "bright": true,
+    "correction": false,
+    "background_um": 35.0,
+    "adaptive_um": 30.0,
+    "min_area_um2": 1.0,
+    "diameter_um": 7.0,
+    "window_um": 30.0,
+    "seed": 42,
+    "samples": 150
+  },
+  "calibration_verified": false,
+  "source": "050x_06.webp"
+}
