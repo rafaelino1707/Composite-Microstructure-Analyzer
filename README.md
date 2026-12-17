@@ -43,16 +43,23 @@ The software was initially developed for the analysis of polished carbon-fibre/e
 
 ```mermaid
 flowchart TD
-    A["Optical micrograph"] --> B["Scale-bar detection"]
-    B --> C["Spatial calibration and verification"]
-    C --> D["Region of interest"]
-    D --> E["Pre-processing and intensity segmentation"]
-    E --> F["Binary fibre-candidate mask"]
-    F --> G["Area, line and point estimators"]
-    F --> H["Fibre-instance segmentation (transverse mode)"]
-    H --> I["Fibre geometry and spatial statistics"]
-    F --> J["Local concentration and sensitivity"]
-    G --> K["Verification and export"]
+    A["Optical<br/>micrograph"]
+    B["Scale-bar<br/>detection"]
+    C["Spatial<br/>calibration"]
+    D["ROI<br/>selection"]
+    E["Image<br/>segmentation"]
+    F["Binary<br/>fibre mask"]
+    G["Area, line and<br/>point fractions"]
+    H["Fibre instance<br/>segmentation"]
+    I["Geometry and<br/>spatial statistics"]
+    J["Local fraction<br/>and sensitivity"]
+    K["Verification<br/>and export"]
+
+    A --> B --> C --> D --> E --> F
+    F --> G
+    F --> H --> I
+    F --> J
+    G --> K
     I --> K
     J --> K
 ```
