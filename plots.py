@@ -1,11 +1,11 @@
-"""CMA scientific visualizations: Palatino / newpxmath typography.
-Requires local LaTeX, newpxtext, newpxmath and dvipng.
-"""
+"""CMA scientific visualizations: fast native preview; optional newpx export."""
 import matplotlib as mpl
 from matplotlib.ticker import ScalarFormatter, LogFormatterMathtext
 
 mpl.rcParams.update({
-    'text.usetex': True,
+    'text.usetex': False, # do not invoke external TeX in the live GUI
+    'font.serif': ['Palatino Linotype','Book Antiqua','TeX Gyre Pagella','P052','DejaVu Serif'],
+    'mathtext.fontset': 'stix',
     'font.family': 'serif',
     'text.latex.preamble': r'\usepackage[T1]{fontenc}\usepackage{amsmath}\usepackage{newpxtext,newpxmath}',
     'font.size': 11,
@@ -32,6 +32,7 @@ mpl.rcParams.update({
     'lines.linewidth': 1.0,
     'legend.frameon': False,
     'figure.facecolor': 'white',
+    'image.composite_image': False, # keep SVG overlay layers separate, avoid dtype mismatch
     'axes.facecolor': 'white',
     'grid.color': '0.8',
     'grid.linestyle': ':',
@@ -76,7 +77,7 @@ def render(fig,r,view):
             if good: ax.scatter([a['x_um'] for a in good],[a['y_um'] for a in good],s=7,c='white',edgecolors='black',linewidths=.35)
             ax.set_title(f"Accepted {len(good)} / detected {len(r['rows'])} (screening)")
     elif view=='Local fibre fraction':
-        m=im(r['local']*100,cmap='viridis',vmin=0,vmax=100); fig.colorbar(m,ax=ax,label=r'Local area fraction [\%]'); ax.set_title(rf"Window: ${r['summary']['window_actual_um']:.2f}\;\mu\mathrm{{m}}$")
+        m=im(r['local']*100,cmap='jet',vmin=0,vmax=100); fig.colorbar(m,ax=ax,label=r'Local area fraction [$\%$]'); ax.set_title(rf"Window: ${r['summary']['window_actual_um']:.2f}\;\mu\mathrm{{m}}$")
     elif view=='Focus indicator':
         z=r['focus']; m=im(z,cmap='gray',vmin=0,vmax=max(np.quantile(z,.99),1e-10)); fig.colorbar(m,ax=ax,label='Relative Laplacian energy'); ax.set_title('Relative focus only; inspect visually')
     elif view=='Voronoi':
@@ -89,12 +90,12 @@ def render(fig,r,view):
         else:
             ax.hist(v,bins='auto',color='0.7',edgecolor='black',label='First neighbour' if k=='nn_um' else 'Equivalent diameter'); ax.axvline(np.mean(v),color='black',ls='--',label=rf'Mean = ${np.mean(v):.2f}\;\mu\mathrm{{m}}$'); ax.set(xlabel=r'Distance [$\mu\mathrm{m}$]' if k=='nn_um' else r'Equivalent diameter [$\mu\mathrm{m}$]',ylabel='Count'); ax.legend()
     elif view=='Area convergence':
-        a=r['convergence']; x=np.array([b['area_um2'] for b in a]); y=np.array([b['mean'] for b in a])*100; ax.fill_between(x,[b['p05']*100 for b in a],[b['p95']*100 for b in a],color='.85',label=r'$5$--$95\%$ window quantiles'); ax.plot(x,y,'ko-',ms=3,label='Mean'); ax.axhline(r['summary']['area_fraction']*100,ls='--',c='.4',label='ROI estimate'); ax.set(xscale='log',xlabel=r'Square window area [$\mu\mathrm{m}^{2}$]',ylabel=r'Area fraction [\%]',ylim=(0,100)); ax.legend(fontsize=8)
+        a=r['convergence']; x=np.array([b['area_um2'] for b in a]); y=np.array([b['mean'] for b in a])*100; ax.fill_between(x,[b['p05']*100 for b in a],[b['p95']*100 for b in a],color='.85',label=r'$5$--$95\%$ window quantiles'); ax.plot(x,y,'ko-',ms=3,label='Mean'); ax.axhline(r['summary']['area_fraction']*100,ls='--',c='.4',label='ROI estimate'); ax.set(xscale='log',xlabel=r'Square window area [$\mu\mathrm{m}^{2}$]',ylabel=r'Area fraction [$\%$]',ylim=(0,100)); ax.legend(fontsize=8)
     elif view=='Threshold sensitivity':
-        a=r['sensitivity']; ax.plot([b['offset'] for b in a],[100*b['area_fraction'] for b in a],'ko-'); ax.axvline(r['summary']['settings']['offset'],ls='--',c='.4'); ax.set(xlabel='Threshold offset [normalized intensity]',ylabel=r'Area fraction [\%]')
-    elif view=='Through-image profile': ax.plot(np.arange(w)*q,r['profile']*100,c='black',lw=.8); ax.set(xlabel=r'$x$ within ROI [$\mu\mathrm{m}$]',ylabel=r'Column fibre area [\%]',ylim=(0,100)); ax.set_title('Column profile; not automatic ply boundaries')
+        a=r['sensitivity']; ax.plot([b['offset'] for b in a],[100*b['area_fraction'] for b in a],'ko-'); ax.axvline(r['summary']['settings']['offset'],ls='--',c='.4'); ax.set(xlabel='Threshold offset [normalized intensity]',ylabel=r'Area fraction [$\%$]')
+    elif view=='Through-image profile': ax.plot(np.arange(w)*q,r['profile']*100,c='black',lw=.8); ax.set(xlabel=r'$x$ within ROI [$\mu\mathrm{m}$]',ylabel=r'Column fibre area [$\%$]',ylim=(0,100)); ax.set_title('Column profile; not automatic ply boundaries')
     elif view=='Estimators':
-        a=r['summary']; vals=[100*a[k] for k in ('area_fraction','line_fraction','point_fraction')]; ax.bar(['Area','Line','Point'],vals,color=['.3','.55','.75'],edgecolor='black'); ax.set(ylabel=r'Fibre area estimate [\%]',ylim=(0,100));
+        a=r['summary']; vals=[100*a[k] for k in ('area_fraction','line_fraction','point_fraction')]; ax.bar(['Area','Line','Point'],vals,color=['.3','.55','.75'],edgecolor='black'); ax.set(ylabel=r'Fibre area estimate [$\%$]',ylim=(0,100));
         for i,v in enumerate(vals): ax.text(i,min(v+2,97),rf'${v:.2f}\%$',ha='center',fontsize=9)
     if view not in ['Original ROI','Preprocessed','Binary mask','Segmentation overlay','Fibre geometry','Local fibre fraction','Focus indicator','Voronoi']: ax.grid(axis='y',alpha=.2); ax.set_axisbelow(True)
     # Preserve categorical labels in the estimators chart.
@@ -106,9 +107,45 @@ def render(fig,r,view):
     fig.tight_layout()
     return ax
 
+def _latex_available():
+    """Probe the exact preamble once per export worker, without stalling Tk."""
+    import os, shutil
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    if os.environ.get("CMA_EXPORT_TEX", "auto").lower() in ("0","false","no"):
+        return False
+    if not shutil.which("latex"):
+        return False
+    try:
+        with mpl.rc_context({"text.usetex": True}):
+            f=Figure(figsize=(1,1),dpi=90)
+            FigureCanvasAgg(f)
+            f.text(.1,.5,r"$20\;\mu\mathrm{m}$")
+            f.canvas.draw()
+        return True
+    except Exception:
+        return False
+
+
 def export_figures(r,folder):
     from pathlib import Path
     p=Path(folder); p.mkdir(parents=True,exist_ok=True)
-    for v in VIEWS:
-        if r['labels'] is None and v in ['Fibre geometry','Voronoi','Diameter distribution','Neighbour distances']: continue
-        f=Figure(figsize=(7,5),dpi=140); render(f,r,v); stem=v.lower().replace(' ','_'); f.savefig(p/(stem+'.png'),dpi=300); f.savefig(p/(stem+'.svg'))
+    use_tex=_latex_available()
+    def save_all(tex):
+        with mpl.rc_context({"text.usetex": tex}):
+            for v in VIEWS:
+                if r['labels'] is None and v in ['Fibre geometry','Voronoi','Diameter distribution','Neighbour distances']: continue
+                f=Figure(figsize=(7,5),dpi=140)
+                render(f,r,v)
+                stem=v.lower().replace(' ','_')
+                f.savefig(p/(stem+'.png'),dpi=300)
+                f.savefig(p/(stem+'.svg'))
+    try:
+        save_all(use_tex)
+    except Exception:
+        if not use_tex:
+            raise
+        # If a particular TeX label fails, regenerate all in one consistent
+        # native font configuration rather than leave mixed results.
+        use_tex=False
+        save_all(False)
+    return use_tex

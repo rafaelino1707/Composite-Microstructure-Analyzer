@@ -1,4 +1,5 @@
-# Preview uploads: 1920 x 1440 px, 136 px approximate scale bar.
+# Preview uploads: 1920 x 1440 px. Scale values below are legacy
+# compatibility hints only; GUI and batch measure the actual image.
 # ROIs are exploratory user-editable rectangles selected visually; not randomized.
 SAMPLE_ROIS={
  '005x_01':(150,0,1900,1370),'005x_02':(0,0,1770,1370),

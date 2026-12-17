@@ -1,8 +1,17 @@
+test_all_originals (test_calibration.TestCalibration.test_all_originals) ... ok
+test_blank_or_missing_text (test_calibration.TestCalibration.test_blank_or_missing_text) ... ok
+test_resize_and_jpeg (test_calibration.TestCalibration.test_resize_and_jpeg) ... ok
+test_unknown_text_is_not_inferred_from_geometry (test_calibration.TestCalibration.test_unknown_text_is_not_inferred_from_geometry) ... ok
 test_all_images (test_core.TestCore.test_all_images) ... ok
 test_invalid_scale (test_core.TestCore.test_invalid_scale) ... ok
 test_synthetic_disks (test_core.TestCore.test_synthetic_disks) ... ok
+test_export_worker (test_export.TestExport.test_export_worker) ... ok
+test_current_result_rendered (test_navigation.TestNavigation.test_current_result_rendered) ... ok
+test_load_while_busy (test_navigation.TestNavigation.test_load_while_busy) ... ok
+test_spawn_worker (test_navigation.TestNavigation.test_spawn_worker) ... ok
+test_stale_result_discarded (test_navigation.TestNavigation.test_stale_result_discarded) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 13.101s
+Ran 12 tests in 12.714s
 
 OK
