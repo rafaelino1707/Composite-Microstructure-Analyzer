@@ -77,7 +77,7 @@ def render(fig,r,view):
             if good: ax.scatter([a['x_um'] for a in good],[a['y_um'] for a in good],s=7,c='white',edgecolors='black',linewidths=.35)
             ax.set_title(f"Accepted {len(good)} / detected {len(r['rows'])} (screening)")
     elif view=='Local fibre fraction':
-        m=im(r['local']*100,cmap='jet',vmin=0,vmax=100); fig.colorbar(m,ax=ax,label=r'Local area fraction [$\%$]'); ax.set_title(rf"Window: ${r['summary']['window_actual_um']:.2f}\;\mu\mathrm{{m}}$")
+        m=im(r['local']*100,cmap='viridis',vmin=0,vmax=100); fig.colorbar(m,ax=ax,label=r'Local area fraction [$\%$]'); ax.set_title(rf"Window: ${r['summary']['window_actual_um']:.2f}\;\mu\mathrm{{m}}$")
     elif view=='Focus indicator':
         z=r['focus']; m=im(z,cmap='gray',vmin=0,vmax=max(np.quantile(z,.99),1e-10)); fig.colorbar(m,ax=ax,label='Relative Laplacian energy'); ax.set_title('Relative focus only; inspect visually')
     elif view=='Voronoi':
