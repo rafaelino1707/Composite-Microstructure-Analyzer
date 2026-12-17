@@ -10,8 +10,10 @@ test_current_result_rendered (test_navigation.TestNavigation.test_current_result
 test_load_while_busy (test_navigation.TestNavigation.test_load_while_busy) ... ok
 test_spawn_worker (test_navigation.TestNavigation.test_spawn_worker) ... ok
 test_stale_result_discarded (test_navigation.TestNavigation.test_stale_result_discarded) ... ok
+test_batch_default_input_from_other_working_directory (test_paths.TestProjectPaths.test_batch_default_input_from_other_working_directory) ... ok
+test_project_assets_resolve_from_source (test_paths.TestProjectPaths.test_project_assets_resolve_from_source) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 12.714s
+Ran 14 tests in 21.947s
 
 OK

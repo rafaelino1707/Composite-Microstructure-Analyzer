@@ -1,7 +1,7 @@
 """Headless tests of generation-token completion and worker process routing."""
 import sys,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from concurrent.futures import Future,ProcessPoolExecutor
 from unittest.mock import Mock
 import multiprocessing as mp

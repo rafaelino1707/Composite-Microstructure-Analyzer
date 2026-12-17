@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.1-333333" alt="Version 1.1">
-  <img src="https://img.shields.io/badge/Python-3.11%2B-333333" alt="Python 3.11 or newer">
+  <img src="https://img.shields.io/badge/version-1.2-333333" alt="Version 1.2">
+  <img src="https://img.shields.io/badge/Python-3.11%2F3.12-333333" alt="Python 3.11 or 3.12">
   <img src="https://img.shields.io/badge/GUI-Tkinter-333333" alt="Tkinter desktop GUI">
-  <img src="https://img.shields.io/badge/tests-12%20passed-333333" alt="12 automated tests passed">
+  <img src="https://img.shields.io/badge/tests-14%20passed-333333" alt="14 automated tests passed">
 </p>
 
 <p align="center">
@@ -141,7 +141,7 @@ Open `start_windows.bat` in the application directory, or run the following comm
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
+.\.venv\Scripts\python.exe src\app.py
 ```
 
 ### Linux
@@ -198,14 +198,14 @@ The exported CSV files can also be used to produce publication-quality figures i
 ## Batch processing
 
 ```bash
-python batch.py --input Micrografia --output results_batch --plots
+python src/batch.py --input Micrografia --output results_batch --plots
 ```
 
 The current batch workflow uses the bundled exploratory ROI presets, detects the calibration automatically and skips images without a valid preset or readable scale value. Results are exported per image; no pooled laminate estimate is produced automatically.
 
 ## Validation
 
-The v1.1 release includes **12 automated tests**, covering synthetic fibre segmentation, area-fraction estimators, calibration, export and background-task handling.
+The v1.2 release includes **14 automated tests**, covering synthetic fibre segmentation, area-fraction estimators, calibration, export, background-task handling and filesystem-independent project paths.
 
 For the supplied micrographs, automatic calibration identified all eleven scale labels and measured a reference-line length of 136 px in each original image.
 
@@ -229,23 +229,36 @@ See [calibration validation data](tests/calibration_validation.csv) and [test re
 
 ```text
 .
-├── app.py                  # Tkinter graphical interface
-├── analysis_core.py        # Segmentation, stereology and statistics
-├── calibration.py          # Scale-bar detection and recognition
-├── scale_templates.npz     # Supported scale-label templates
-├── plots.py                # Scientific visualisation and figure export
-├── jobs.py                 # Background analysis and export
-├── presets.py              # Exploratory ROI presets
-├── batch.py                # Batch-processing entry point
+├── src/
+│   ├── app.py              # Tkinter graphical interface
+│   ├── analysis_core.py    # Segmentation, stereology and statistics
+│   ├── calibration.py      # Scale-bar detection and recognition
+│   ├── scale_templates.npz # Supported scale-label templates
+│   ├── plots.py            # Scientific visualisation and figure export
+│   ├── jobs.py             # Background analysis and export
+│   ├── presets.py          # Exploratory ROI presets
+│   └── batch.py            # Batch-processing entry point
+├── docs/
+│   └── images/             # README screenshots
+├── examples/               # Example analysis outputs
+├── Micrografia/             # Experimental micrographs
+├── tests/                  # Automated tests and validation data
+├── .gitignore
+├── README.md
 ├── requirements.txt
 ├── start_windows.bat
-├── start_linux.sh
-├── Micrografia/            # Experimental micrographs
-├── examples/               # Example analysis outputs
-├── tests/                  # Automated tests and validation data
-└── docs/
-    └── images/             # README screenshots (add these assets)
+└── start_linux.sh
 ```
+
+The root directory contains the project entry points, documentation and data. Implementation files and the scale-label template are kept together in `src/`. Launchers establish the project directory; the GUI and default batch input paths resolve independently of the current working directory.
+
+### Updating from v1.1
+
+Back up any local changes before updating. Copy the v1.2 project files into the repository, preserving your existing screenshots under `docs/images/` and any experimental results. Once the new files in `src/` are present, remove these obsolete **root-level** implementation files: `app.py`, `analysis_core.py`, `calibration.py`, `jobs.py`, `plots.py`, `presets.py`, `batch.py` and `scale_templates.npz`.
+
+The launch command is now `python src/app.py`. The updated start scripts handle this automatically. If Python cache files were previously committed, remove them from Git tracking; the included `.gitignore` prevents them from being committed again.
+
+Version 1.2 changes the project organisation and path handling, not the experimental measurement algorithms.
 
 ## Scientific limitations
 
@@ -269,9 +282,9 @@ Python, Tkinter, NumPy, SciPy, scikit-image, Pillow and Matplotlib.
 
 <!--
 README image setup:
-  Add docs/images/cma_gui.png: a full screenshot of the CMA v1.1 interface.
+  Add docs/images/cma_gui.png: a full screenshot of the CMA interface.
   Add docs/images/scale_detection.png: a cropped screenshot showing the
   detected scale box, reference line and calibration fields.
   The remaining image paths refer to the examples already included with CMA.
-  Place this README at the same directory level as app.py.
+  Place this README at the repository root, next to src/.
 -->

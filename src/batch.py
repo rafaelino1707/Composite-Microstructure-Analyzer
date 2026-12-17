@@ -6,8 +6,10 @@ from presets import suggest
 from calibration import detect_scale,exclude_scale
 from plots import export_figures
 
+ROOT=Path(__file__).resolve().parents[1]
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--input',default='Micrografia'); p.add_argument('--output',default='results_batch'); p.add_argument('--plots',action='store_true'); a=p.parse_args(); dest=Path(a.output); dest.mkdir(parents=True,exist_ok=True); rows=[]
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--input',default=str(ROOT/'Micrografia')); p.add_argument('--output',default=str(ROOT/'results_batch')); p.add_argument('--plots',action='store_true'); a=p.parse_args(); dest=Path(a.output); dest.mkdir(parents=True,exist_ok=True); rows=[]
     for path in sorted(Path(a.input).iterdir()):
         if path.suffix.lower() not in ('.jpg','.jpeg','.png','.tiff','.tif','.webp','.bmp'):continue
         img=load_image(path); pr=suggest(path,img.shape)

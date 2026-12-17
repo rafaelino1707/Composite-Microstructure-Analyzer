@@ -1,7 +1,7 @@
 """Export smoke test in a separate spawned process; all artifacts checked."""
 import sys,unittest,os,tempfile,json
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 import numpy as np
 from analysis_core import Settings,analyze
 from concurrent.futures import ProcessPoolExecutor

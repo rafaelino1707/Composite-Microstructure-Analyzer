@@ -15,10 +15,10 @@ from jobs import analyze_job,export_job
 from plots import VIEWS,render
 from presets import suggest
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 class App:
     def __init__(self,root):
-        self.root=root; root.title('CMA 1.1 | Composite Microstructure Analyzer'); root.geometry('1370x900'); root.minsize(1000,760)
+        self.root=root; root.title('CMA 1.2 | Composite Microstructure Analyzer'); root.geometry('1370x900'); root.minsize(1000,760)
         style=ttk.Style(); style.theme_use('clam'); style.configure('.',font=('Segoe UI',9),background='#e7e7e7',foreground='#222222'); style.configure('TButton',padding=4); style.configure('Header.TLabel',font=('Segoe UI',14,'bold')); style.configure('Mono.TLabel',font=('Consolas',9)); root.configure(bg='#e7e7e7')
         self.img=None; self.path=None; self.roi=None; self.r=None; self.selector=None; self.clickid=None; self.busy=False; self.points=[]; self.files=[]
         self.scale=None; self.cal_method="manual"; self.generation=0; self.loading=False
@@ -27,7 +27,7 @@ class App:
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.vars={k:tk.StringVar(value=v) for k,v in dict(bar_um='20',bar_px='136',mode='Transverse',method='Otsu',offset='0.00',background='35',adaptive='30',min_area='1',diameter='7',window='30',samples='150',view='Original ROI').items()}; self.bright=tk.BooleanVar(value=True); self.correct=tk.BooleanVar(value=False); self.cal_ok=tk.BooleanVar(value=False)
         menu=tk.Menu(root); file=tk.Menu(menu,tearoff=0); file.add_command(label='Open image...',command=self.open); file.add_command(label='Open directory...',command=self.folder); file.add_separator(); file.add_command(label='Export analysis...',command=self.export); file.add_command(label='Exit',command=self.close); menu.add_cascade(label='File',menu=file); helpm=tk.Menu(menu,tearoff=0); helpm.add_command(label='Method and limitations',command=lambda:messagebox.showinfo('CMA','Area fraction is a 2D estimate. Select a representative ROI, verify calibration and mask. Diameter/spacing only for transverse fibres. Area, line and point estimates share one mask. No automatic chemical identification or confirmed porosity.')); menu.add_cascade(label='Help',menu=helpm); root.config(menu=menu)
-        head=ttk.Frame(root,padding=(10,6)); head.pack(fill='x'); ttk.Label(head,text='COMPOSITE MICROSTRUCTURE ANALYZER',style='Header.TLabel').pack(side='left'); ttk.Label(head,text='CMA / MPFA     |     2D STEREOLOGY     |     v1.1',style='Mono.TLabel').pack(side='right')
+        head=ttk.Frame(root,padding=(10,6)); head.pack(fill='x'); ttk.Label(head,text='COMPOSITE MICROSTRUCTURE ANALYZER',style='Header.TLabel').pack(side='left'); ttk.Label(head,text='CMA / MPFA     |     2D STEREOLOGY     |     v1.2',style='Mono.TLabel').pack(side='right')
         main=ttk.Panedwindow(root,orient='horizontal'); main.pack(fill='both',expand=True,padx=6,pady=3)
         leftouter=ttk.Frame(main,width=310); middle=ttk.Frame(main,padding=3); right=ttk.Frame(main,padding=6,width=275); main.add(leftouter,weight=0); main.add(middle,weight=4); main.add(right,weight=0); lc=tk.Canvas(leftouter,width=292,bg='#e7e7e7',highlightthickness=0); ls=ttk.Scrollbar(leftouter,orient='vertical',command=lc.yview); lc.configure(yscrollcommand=ls.set); ls.pack(side='right',fill='y'); lc.pack(side='left',fill='both',expand=True); left=ttk.Frame(lc,padding=6); wid=lc.create_window((0,0),window=left,anchor='nw'); left.bind('<Configure>',lambda e:lc.configure(scrollregion=lc.bbox('all'))); lc.bind('<Configure>',lambda e:lc.itemconfigure(wid,width=e.width))
         f=ttk.LabelFrame(left,text='01 / SOURCE',padding=5); f.pack(fill='x'); b=ttk.Frame(f); b.pack(fill='x'); ttk.Button(b,text='Open image',command=self.open).pack(side='left',expand=True,fill='x'); ttk.Button(b,text='Folder',command=self.folder).pack(side='left',expand=True,fill='x'); lf=ttk.Frame(f); lf.pack(fill='x',pady=3); self.lst=tk.Listbox(lf,exportselection=False,height=3,font=('Consolas',9),bg='white',selectbackground='#555555'); sb=ttk.Scrollbar(lf,orient='vertical',command=self.lst.yview); self.lst.configure(yscrollcommand=sb.set); sb.pack(side='right',fill='y'); self.lst.pack(side='left',fill='x',expand=True); self.lst.bind('<<ListboxSelect>>',self.pick)
